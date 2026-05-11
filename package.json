@@ -1,0 +1,33 @@
+{
+  "name": "agent-runner",
+  "version": "1.0.0",
+  "description": "Automated bug fix agent — receives bug reports, uses AI to analyze and fix code, opens Pull Requests via GitHub App",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "lint": "eslint src/"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.0",
+    "axios": "^1.7.9",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "openai": "^4.77.0",
+    "pino": "^9.6.0",
+    "pino-pretty": "^13.0.0",
+    "simple-git": "^3.27.0",
+    "swagger-ui-express": "^5.0.1",
+    "uuid": "^11.0.5",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9",
+    "prisma": "6.19.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

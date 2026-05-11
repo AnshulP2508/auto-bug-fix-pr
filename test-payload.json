@@ -1,0 +1,33 @@
+{
+  "bug_id": "BUG-101",
+  "repo": "acme-corp/web-app",
+  "installation_id": 48291039,
+  "default_branch": "main",
+  "console_logs": "TypeError: Cannot read properties of undefined (reading 'email')\n    at validateLogin (src/controllers/auth.js:42:18)\n    at processTicksAndRejections (node:internal/process/task_queues:95:5)",
+  "network_logs": [
+    {
+      "url": "/api/auth/login",
+      "method": "POST",
+      "status": 500,
+      "request_body": { "email": "" },
+      "response_body": { "error": "Internal Server Error" }
+    },
+    {
+      "url": "/api/auth/session",
+      "method": "GET",
+      "status": 401,
+      "request_body": null,
+      "response_body": { "error": "Unauthorized" }
+    }
+  ],
+  "steps": [
+    "User opened the login page at /login",
+    "User left the email field empty",
+    "User typed a password: ********",
+    "User clicked the Submit button",
+    "Page crashed with a TypeError overlay"
+  ],
+  "screenshot_url": "https://storage.example.com/screenshots/bug-101-crash.png",
+  "video_analysis": "At 0:02 the user focuses the password field without entering an email. At 0:03 the form submits. At 0:04 the page shows an unhandled TypeError crash overlay.",
+  "audio_transcription": "I tried to log in without filling in my email address and the whole page just crashed with a TypeError."
+}
